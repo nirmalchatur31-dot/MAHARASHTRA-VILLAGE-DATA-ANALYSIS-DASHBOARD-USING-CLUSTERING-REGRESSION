@@ -1,0 +1,4 @@
+﻿1     pandas
+2      plotly
+3     dash
+4    openpyxl
