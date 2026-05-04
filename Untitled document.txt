@@ -1,0 +1,143 @@
+﻿district
+	Districts
+	Total villages
+	
+
+	Ahmadnagar
+	1607
+	
+
+	Akola
+	1000
+	
+
+	Amravati
+	2013
+	
+
+	Aurangabad
+	1374
+	
+
+	Bhandara
+	881
+	
+
+	Bid
+	1382
+	
+
+	Buldana
+	1460
+	
+
+	Chandrapur
+	1824
+	
+
+	Dhule
+	688
+	
+
+	Gadchiroli
+	1692
+	
+
+	Gondiya
+	959
+	
+
+	Hingoli
+	717
+	
+
+	Jalgaon
+	1534
+	
+
+	Jalna
+	976
+	
+
+	Kolhapur
+	1242
+	
+
+	Latur
+	961
+	
+
+	Mumbai
+	2
+	
+
+	Mumbai Suburban
+	2
+	
+
+	Nagpur
+	1903
+	
+
+	Nanded
+	1624
+	
+
+	Nandurbar
+	955
+	
+
+	Nashik
+	1954
+	
+
+	Osmanabad
+	742
+	
+
+	Parbhani
+	853
+	
+
+	Pune
+	1911
+	
+
+	Raigarh
+	1956
+	
+
+	Ratnagiri
+	1558
+	
+
+	Sangli
+	741
+	
+
+	Satara
+	1770
+	
+
+	Sindhudurg
+	761
+	
+
+	Solapur
+	1169
+	
+
+	Thane
+	1776
+	
+
+	Wardha
+	1392
+	
+
+	Washim
+	796
+	
+
+	Yavatmal
+	2163
