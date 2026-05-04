@@ -1,0 +1,128 @@
+﻿import pandas as pd
+import plotly.express as px
+from dash import Dash, dcc, html
+from sklearn.cluster import KMeans
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+
+# Load dataset
+df = pd.read_csv("clean_maharashtra_villages.csv")
+
+
+# Clean column names
+df.columns = df.columns.str.strip().str.lower()
+
+
+# -----------------------------
+# DATA PREPARATION
+# -----------------------------
+district_counts = df["district"].value_counts().reset_index()
+district_counts.columns = ["district", "villages"]
+
+
+subdistrict_counts = df["subdistrict"].value_counts().reset_index()
+subdistrict_counts.columns = ["subdistrict", "villages"]
+
+
+# -----------------------------
+# 🔹 KMEANS CLUSTERING
+# -----------------------------
+X_cluster = district_counts[["villages"]]
+kmeans = KMeans(n_clusters=3, random_state=42)
+district_counts["cluster"] = kmeans.fit_predict(X_cluster)
+
+
+# -----------------------------
+# 🔹 LINEAR REGRESSION MODEL
+# -----------------------------
+# Convert district to numeric index
+district_counts["district_id"] = np.arange(len(district_counts))
+
+
+X_lr = district_counts[["district_id"]]
+y_lr = district_counts["villages"]
+
+
+model = LinearRegression()
+model.fit(X_lr, y_lr)
+
+
+# Predictions
+district_counts["predicted"] = model.predict(X_lr)
+
+
+# -----------------------------
+# CHARTS
+# -----------------------------
+bar_chart = px.bar(
+    district_counts.head(10),
+    x="district",
+    y="villages",
+    title="Top 10 Districts by Villages"
+)
+
+
+pie_chart = px.pie(
+    district_counts.head(5),
+    names="district",
+    values="villages",
+    title="Village Distribution"
+)
+
+
+subdistrict_chart = px.bar(
+    subdistrict_counts.head(10),
+    x="subdistrict",
+    y="villages",
+    title="Top Subdistricts"
+)
+
+
+cluster_chart = px.scatter(
+    district_counts,
+    x="district",
+    y="villages",
+    color="cluster",
+    title="Cluster Analysis"
+)
+
+
+# 🔥 Linear Regression Chart
+lr_chart = px.scatter(
+    district_counts,
+    x="district_id",
+    y="villages",
+    title="Linear Regression (Actual vs Predicted)"
+)
+
+
+lr_chart.add_scatter(
+    x=district_counts["district_id"],
+    y=district_counts["predicted"],
+    mode='lines',
+    name='Prediction'
+)
+
+
+# -----------------------------
+# DASH APP
+# -----------------------------
+app = Dash(__name__)
+
+
+app.layout = html.Div([
+    html.H1("Maharashtra Village Dashboard", style={"textAlign": "center"}),
+
+
+    dcc.Graph(figure=bar_chart),
+    dcc.Graph(figure=pie_chart),
+    dcc.Graph(figure=subdistrict_chart),
+    dcc.Graph(figure=cluster_chart),
+    dcc.Graph(figure=lr_chart)   # ✅ Added Regression
+])
+
+
+# Run app
+if __name__ == "__main__":
+    app.run(debug=True)
